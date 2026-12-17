@@ -16,6 +16,7 @@ export interface IpoSummary {
   est_gain_pct: Money
   is_stale: boolean
   last_scraped_at: string | null
+  source_updated_at: string | null
 }
 
 export interface Ipo {

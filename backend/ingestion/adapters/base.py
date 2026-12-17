@@ -4,6 +4,7 @@ An adapter knows ONE website: how to download its page (fetch) and how to turn t
 HTML into RawGmpRow objects (parse). Everything after that (matching, saving,
 summaries) is shared and lives in ingestion/services/.
 """
+import os
 import re
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
@@ -26,9 +27,12 @@ class RawGmpRow:
     price_band_low: Decimal | None = None
     price_band_high: Decimal | None = None
     lot_size: int | None = None
+    issue_size_cr: Decimal | None = None
     open_date: date | None = None
     close_date: date | None = None
+    allotment_date: date | None = None
     listing_date: date | None = None
+    listing_price: Decimal | None = None
     source_updated_at: datetime | None = None
 
 
@@ -38,7 +42,11 @@ class SourceAdapter(ABC):
     url: str = ""
     can_create_ipos: bool = False
     is_demo: bool = False         # demo adapters only run when ENABLE_DEMO_SOURCES=1
+    required_env: tuple[str, ...] = ()   # e.g. an API key; the adapter is skipped until they're set
     timeout_s: float = 20.0
+
+    def is_configured(self) -> bool:
+        return all(os.environ.get(name) for name in self.required_env)
 
     def fetch(self) -> str:
         """Download the page. One polite GET; retries are the scheduler's job."""

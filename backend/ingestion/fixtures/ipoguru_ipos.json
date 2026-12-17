@@ -1,0 +1,62 @@
+{
+  "_comment": "TEST FIXTURE. Shape copied from IPO Guru's documented /api/v2/ipos example; companies and numbers are made up.",
+  "success": true,
+  "plan": "free",
+  "count": 5,
+  "data": [
+    {
+      "slug": "fixture-pre-rhp-ipo", "name": "Fixture PreRHP Limited", "display_name": "Fixture PreRHP",
+      "type": "Mainboard", "status": "Upcoming", "stage": "pre_rhp", "dates_tba": true, "is_listed": false,
+      "open_date": null, "close_date": null, "allotment_date": null, "listing_date": null,
+      "price_band": null, "price_min": null, "price_max": null, "issue_price": null, "issue_size": null,
+      "lot_size": null, "min_investment": null,
+      "gmp": {"price": "45", "percentage": null, "kostak": null, "subject_to_sauda": null,
+              "estimated_listing_price": null, "updated_at": "2026-12-17T05:00:00.000000Z",
+              "updated_at_label": "17 Dec 2026, 10:30 AM IST"},
+      "subscription_total": null, "listing_price": null, "web_url": "https://www.ipoguru.in/ipo/fixture-pre-rhp-ipo"
+    },
+    {
+      "slug": "fixture-granite-ipo", "name": "Fixture Granite Limited", "display_name": "Fixture Granite",
+      "type": "Mainboard", "status": "Open", "stage": "live", "dates_tba": false, "is_listed": false,
+      "open_date": "2026-12-16", "close_date": "2026-12-18", "allotment_date": "2026-12-19", "listing_date": "2026-12-23",
+      "price_band": "140-148", "price_min": 140, "price_max": 148, "issue_price": "148", "issue_size": "708.02",
+      "lot_size": 101, "min_investment": 14948,
+      "gmp": {"price": "7.5", "percentage": "5.07", "kostak": null, "subject_to_sauda": "700,,9800",
+              "estimated_listing_price": 155.5, "updated_at": "2026-12-17T07:06:09.000000Z",
+              "updated_at_label": "17 Dec 2026, 12:36 PM IST"},
+      "subscription_total": "1.07", "listing_price": null, "web_url": "https://www.ipoguru.in/ipo/fixture-granite-ipo"
+    },
+    {
+      "slug": "fixture-agro-sme-ipo", "name": "Fixture Agro Limited", "display_name": "Fixture Agro",
+      "type": "SME", "status": "Upcoming", "stage": "live", "dates_tba": false, "is_listed": false,
+      "open_date": "2026-12-21", "close_date": "2026-12-23", "allotment_date": "2026-12-24", "listing_date": "2026-12-28",
+      "price_band": "70-72", "price_min": 70, "price_max": 72, "issue_price": null, "issue_size": "24.5",
+      "lot_size": 1600, "min_investment": 115200,
+      "gmp": {"price": "0", "percentage": "0.00", "kostak": null, "subject_to_sauda": null,
+              "estimated_listing_price": 72, "updated_at": "2026-12-17T07:00:00.000000Z",
+              "updated_at_label": "17 Dec 2026, 12:30 PM IST"},
+      "subscription_total": null, "listing_price": null, "web_url": "https://www.ipoguru.in/ipo/fixture-agro-sme-ipo"
+    },
+    {
+      "slug": "fixture-logistics-ipo", "name": "Fixture Logistics Limited", "display_name": "Fixture Logistics",
+      "type": "Mainboard", "status": "Closed", "stage": "live", "dates_tba": false, "is_listed": false,
+      "open_date": "2026-12-10", "close_date": "2026-12-12", "allotment_date": "2026-12-15", "listing_date": "2026-12-18",
+      "price_band": "1,008-1,062", "price_min": 1008, "price_max": 1062, "issue_price": "1062", "issue_size": "1,200.00",
+      "lot_size": 14, "min_investment": 14868,
+      "gmp": {"price": null, "percentage": null, "kostak": null, "subject_to_sauda": null,
+              "estimated_listing_price": null, "updated_at": null, "updated_at_label": null},
+      "subscription_total": "12.4", "listing_price": null, "web_url": "https://www.ipoguru.in/ipo/fixture-logistics-ipo"
+    },
+    {
+      "slug": "fixture-air-ipo", "name": "Fixture Air Services Limited", "display_name": "Fixture Air Services",
+      "type": "Mainboard", "status": "Closed", "stage": "live", "dates_tba": false, "is_listed": true,
+      "open_date": "2026-12-01", "close_date": "2026-12-03", "allotment_date": "2026-12-04", "listing_date": "2026-12-08",
+      "price_band": "131-138", "price_min": 131, "price_max": 138, "issue_price": "138", "issue_size": "82.8",
+      "lot_size": 100, "min_investment": 13800,
+      "gmp": {"price": "-4.5", "percentage": "-3.26", "kostak": null, "subject_to_sauda": null,
+              "estimated_listing_price": 133.5, "updated_at": "2026-12-07T16:30:00.000000Z",
+              "updated_at_label": "07 Dec 2026, 10:00 PM IST"},
+      "subscription_total": "3.1", "listing_price": "124", "web_url": "https://www.ipoguru.in/ipo/fixture-air-ipo"
+    }
+  ]
+}

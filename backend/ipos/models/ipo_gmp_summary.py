@@ -18,6 +18,7 @@ class IpoGmpSummary(models.Model):
     est_gain_pct = models.DecimalField(max_digits=7, decimal_places=2, null=True)
     is_stale = models.BooleanField(default=False)          # True when no source updated recently
     last_scraped_at = models.DateTimeField(null=True)      # newest snapshot used
+    source_updated_at = models.DateTimeField(null=True)    # newest "updated at" a source reported
     computed_at = models.DateTimeField(auto_now=True)
 
     def __str__(self):

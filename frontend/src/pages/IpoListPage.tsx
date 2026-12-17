@@ -102,9 +102,16 @@ export function IpoListPage() {
       )}
       {data && <IpoTable ipos={data.results} sortKey={sortKey} sortOrder={sortOrder} onSort={onSort} />}
 
+      <p className="attribution">
+        IPO data by{' '}
+        <a href="https://www.ipoguru.in/" target="_blank" rel="noopener">
+          IPO Guru
+        </a>
+      </p>
+
       <footer className="muted small">
-        GMP is unofficial grey-market data collected from public websites. It is indicative only and is not
-        investment advice. Estimates = upper price band + median GMP.
+        GMP is unofficial grey-market data. It is indicative only and is not investment advice.
+        Estimates = upper price band + median GMP across sources.
         {dataUpdatedAt > 0 && <> Page data fetched {timeAgo(new Date(dataUpdatedAt).toISOString())}.</>}
       </footer>
     </main>

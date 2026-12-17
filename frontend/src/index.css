@@ -40,3 +40,5 @@ button.sort.active { color: #0969da; }
 .empty, .error { padding: 32px; text-align: center; background: #fff; border: 1px solid var(--border); border-radius: 8px; }
 .error { color: var(--down); }
 footer { margin-top: 24px; line-height: 1.5; }
+.attribution { margin: 12px 0 0; font-size: 0.85rem; }
+.attribution a { color: #0969da; }

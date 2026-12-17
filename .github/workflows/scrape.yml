@@ -3,7 +3,10 @@ name: Scrape GMP
 
 on:
   schedule:
-    - cron: "*/30 3-17 * * *"   # every 30 min, 03:00-17:59 UTC = 08:30-23:29 IST
+    # IPO Guru free plan = 10 requests/day, and each scrape uses 1. So: every 2 hours,
+    # 03:30-17:30 UTC = 09:00-23:00 IST -> 8 runs/day, 2 left for manual runs.
+    # On the Basic plan (250/day) switch to every 30 min: "*/30 3-17 * * *"
+    - cron: "30 3-17/2 * * *"
   workflow_dispatch:             # "Run workflow" button for manual runs
 
 concurrency:
@@ -17,6 +20,7 @@ jobs:
     env:
       DATABASE_URL: ${{ secrets.DATABASE_URL }}
       DJANGO_SECRET_KEY: ${{ secrets.DJANGO_SECRET_KEY }}
+      IPOGURU_API_KEY: ${{ secrets.IPOGURU_API_KEY }}       # without it the ipoguru source is skipped
       ENABLE_DEMO_SOURCES: ${{ vars.ENABLE_DEMO_SOURCES }}   # repo variable; set to 1 only to try demo data
     defaults:
       run:

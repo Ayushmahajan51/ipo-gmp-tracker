@@ -6,12 +6,29 @@ different spellings of each IPO, combines them (median), and shows them in a Rea
 > GMP is unofficial grey-market data. This tool shows it for information only; it is not
 > investment advice.
 
+## Data source
+
+GMP and IPO details come from the **[IPO Guru API](https://www.ipoguru.in/ipo-gmp-details-developer-api)**
+(official, key-based). Their terms require a visible "Data by IPO Guru" link wherever the data is
+shown; the React page has it. Other GMP websites were checked (robots.txt + terms) and either forbid
+scraping or require written permission, so they are not used.
+
+| Plan | Requests | Scrape schedule |
+|---|---|---|
+| Free | 10/day, 1/min | every 2 h, 09:00–23:00 IST (current) |
+| Basic, ₹99/mo | 250/day, 10/min | every 30 min (change the cron in `scrape.yml`) |
+
+Each scrape is one call to `GET /api/v2/ipos`. Keys are issued by email (info@ipoguru.in).
+
 ## Architecture
 
 ```
 React (Vite) on Cloudflare Pages ──▶ Django + DRF on Render ──▶ Neon Postgres
                                                                     ▲
-GitHub Actions (every 30 min) ── python manage.py scrape_all ───────┘
+GitHub Actions (every 2 h) ── python manage.py scrape_all ──────────┘
+                                   │ X-API-KEY
+                                   ▼
+                          IPO Guru API (/api/v2/ipos)
 ```
 
 - **Read path:** the API only reads Postgres (responses cached 60 s). Users never wait on a scrape.
@@ -77,9 +94,12 @@ npm run dev                                # http://localhost:5173 (proxies /api
 
 Sortable: `open_date`, `close_date`, `listing_date`, `name`, `consensus_gmp`, `est_gain_pct`.
 
-## Adding a real source
+## Adding another source
 
-1. **Check the site's Terms of Service and robots.txt.** Skip sites that forbid scraping or reuse.
+Prefer an official API (like `ingestion/adapters/ipoguru_adapter.py`, which reads JSON). For a website:
+
+1. **Check the site's Terms of Service and robots.txt.** Skip sites that forbid scraping or reuse,
+   or get written permission first.
 2. Save a copy of its page to `backend/ingestion/fixtures/<code>.html` (for tests).
 3. Add `backend/ingestion/adapters/<code>_adapter.py` with a `SourceAdapter` subclass:
    `code`, `name`, `url`, `can_create_ipos`, and `parse(html) -> list[RawGmpRow]`.
@@ -88,7 +108,7 @@ Sortable: `open_date`, `close_date`, `listing_date`, `name`, `consensus_gmp`, `e
 6. Run `python manage.py scrape_all --source <code>` and check the admin
    (Scrape runs, Unmatched names).
 
-Be polite: one request per source per run, runs every 30 minutes, an honest User-Agent, no
+Be polite: one request per source per run, a modest schedule, an honest User-Agent, no
 workarounds for blocks.
 
 ## Deployment (free)
@@ -106,7 +126,8 @@ Order matters: database → API → frontend → scraper.
    `npm run build`, output `dist`, environment variable `VITE_API_URL=https://<your-api>.onrender.com`.
    Then set Render's `CORS_ALLOWED_ORIGINS` to the Pages URL (`https://<project>.pages.dev`).
 5. **GitHub Actions:** repo Settings → Secrets and variables → Actions:
-   secrets `DATABASE_URL` (Neon) and `DJANGO_SECRET_KEY` (any long random string). To try the
+   secrets `DATABASE_URL` (Neon), `DJANGO_SECRET_KEY` (any long random string) and
+   `IPOGURU_API_KEY`. To try the
    demo data in production, add the repository *variable* `ENABLE_DEMO_SOURCES=1`; remove it
    before real sources go live. Run the "Scrape GMP" workflow once by hand.
 
@@ -122,6 +143,7 @@ new code on its next run.
 | `DJANGO_DEBUG` | Render `0`, local `1` | Off by default |
 | `DJANGO_ALLOWED_HOSTS` | optional | Render's hostname is added automatically |
 | `CORS_ALLOWED_ORIGINS` | Render | Your Pages URL |
+| `IPOGURU_API_KEY` | local `.env`, GitHub secret | IPO Guru API key. Never in the frontend. Without it the source is skipped |
 | `ENABLE_DEMO_SOURCES` | local `.env`, optional GitHub variable | Runs the two made-up demo sources |
 | `API_CACHE_SECONDS` | optional | Default 60 |
 | `VITE_API_URL` | Cloudflare Pages | Baked into the build; empty locally |
@@ -131,5 +153,6 @@ new code on its next run.
 - Render free services sleep after ~15 minutes idle; the first request then takes a while
   (the UI shows "Waking up the server…").
 - Neon pauses an idle database; the first query after a pause is slower.
+- IPO Guru's free plan allows 10 requests a day (reset at midnight IST); the schedule uses 8.
 - GitHub may start scheduled runs a few minutes late. In a public repo, scheduled workflows are
   paused after 60 days without commits (re-enable from the Actions tab).

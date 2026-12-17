@@ -1,4 +1,5 @@
-from datetime import date
+from datetime import datetime
+from zoneinfo import ZoneInfo
 from unittest import mock
 
 from django.core.cache import cache
@@ -17,7 +18,7 @@ class ApiTests(TestCase):
     def setUpTestData(cls):
         ScrapeService.run(SampleAAdapter())
         ScrapeService.run(SampleBAdapter())
-        IpoStatusService.refresh_all(today=date(2026, 12, 17))
+        IpoStatusService.refresh_all(now=datetime(2026, 12, 17, 12, 0, tzinfo=ZoneInfo("Asia/Kolkata")))
         GmpSummaryService.recompute_all()
 
     def setUp(self):

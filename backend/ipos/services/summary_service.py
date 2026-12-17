@@ -57,6 +57,9 @@ class GmpSummaryService:
                     if (high and consensus is not None) else None,
                     "is_stale": bool(values) and not fresh,
                     "last_scraped_at": max((s.scraped_at for s in used), default=None),
+                    "source_updated_at": max(
+                        (s.source_updated_at for s in used if s.source_updated_at), default=None
+                    ),
                 },
             )
         return len(latest)

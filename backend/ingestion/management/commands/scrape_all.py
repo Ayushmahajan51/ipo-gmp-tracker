@@ -26,9 +26,14 @@ class Command(BaseCommand):
         adapters = [a for a in ADAPTERS if demo_enabled or not a.is_demo]
         if options["source"]:
             adapters = [a for a in adapters if a.code in options["source"]]
+        for adapter in [a for a in adapters if not a.is_configured()]:
+            # e.g. no API key yet: skip with a warning instead of failing the whole run
+            missing = ", ".join(name for name in adapter.required_env if not os.environ.get(name))
+            self.stdout.write(self.style.WARNING(f"{adapter.code:<12} skipped   ({missing} not set)"))
+        adapters = [a for a in adapters if a.is_configured()]
         if not adapters:
             self.stdout.write(self.style.WARNING(
-                "No sources to run. Demo sources need ENABLE_DEMO_SOURCES=1; real sources aren't added yet."
+                "No sources to run. Set IPOGURU_API_KEY, or ENABLE_DEMO_SOURCES=1 for demo data."
             ))
 
         results = [ScrapeService.run(adapter) for adapter in adapters]

@@ -44,6 +44,7 @@ class IpoTransformer(Transformer):
             "est_gain_pct": money(summary.est_gain_pct),
             "is_stale": summary.is_stale,
             "last_scraped_at": summary.last_scraped_at,
+            "source_updated_at": summary.source_updated_at,
         }
 
     def include_sources(self):

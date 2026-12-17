@@ -1,5 +1,5 @@
 import type { IpoSummary } from '../api/ipos'
-import { signedRupees } from '../lib/format'
+import { signedRupees, timeAgo } from '../lib/format'
 
 export function GmpCell({ summary }: { summary: IpoSummary | null }) {
   if (!summary || summary.consensus_gmp === null) return <span className="muted">-</span>
@@ -14,6 +14,11 @@ export function GmpCell({ summary }: { summary: IpoSummary | null }) {
         {summary.source_count} source{summary.source_count === 1 ? '' : 's'}
         {range && ` · ${range}`}
       </span>
+      {summary.source_updated_at && (
+        <span className="muted small" title={new Date(summary.source_updated_at).toLocaleString('en-IN')}>
+          updated {timeAgo(summary.source_updated_at)}
+        </span>
+      )}
       {summary.is_stale && <span className="badge stale" title="No source updated in the last 6 hours">stale</span>}
     </span>
   )

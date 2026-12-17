@@ -17,8 +17,8 @@ logger = logging.getLogger("ingestion")
 # Details a source may fill in when we don't know them yet. We never overwrite a known
 # value, so one sloppy source can't corrupt dates another source already gave us.
 FILLABLE_FIELDS = (
-    "price_band_low", "price_band_high", "lot_size",
-    "open_date", "close_date", "listing_date",
+    "price_band_low", "price_band_high", "lot_size", "issue_size_cr",
+    "open_date", "close_date", "allotment_date", "listing_date", "listing_price",
 )
 
 
