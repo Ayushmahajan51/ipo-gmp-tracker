@@ -1,0 +1,20 @@
+# Local development database only. Django and Vite run on your machine.
+#   docker compose up -d      start      docker compose down -v   wipe all data
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: ipo
+      POSTGRES_PASSWORD: ipo
+      POSTGRES_DB: ipo_gmp
+    ports:
+      - "127.0.0.1:5441:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ipo -d ipo_gmp"]
+      interval: 3s
+      retries: 20
+
+volumes:
+  pgdata:

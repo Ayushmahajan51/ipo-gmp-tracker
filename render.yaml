@@ -1,0 +1,21 @@
+# Render Blueprint: the API as a free web service.
+# Render dashboard -> New -> Blueprint -> pick this repo. Values marked sync:false are asked for once.
+services:
+  - type: web
+    name: ipo-gmp-api
+    runtime: python
+    plan: free
+    region: singapore            # same region as the Neon database
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput
+    startCommand: python manage.py migrate --noinput && gunicorn config.wsgi --bind 0.0.0.0:$PORT --workers 2 --timeout 60
+    autoDeploy: true             # every push to main redeploys
+    envVars:
+      - key: DJANGO_DEBUG
+        value: "0"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true      # Render creates a random secret
+      - key: DATABASE_URL        # Neon pooled connection string
+        sync: false
+      - key: CORS_ALLOWED_ORIGINS  # your Cloudflare Pages URL, e.g. https://ipo-gmp.pages.dev
+        sync: false

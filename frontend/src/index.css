@@ -1,0 +1,42 @@
+:root {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: #1f2328;
+  background: #f6f7f9;
+  --up: #1a7f37;
+  --down: #cf222e;
+  --muted: #656d76;
+  --border: #d8dee4;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 1180px; margin: 0 auto; padding: 24px 16px 48px; }
+h1 { margin: 0 0 4px; font-size: 1.6rem; }
+header { margin-bottom: 20px; }
+.muted { color: var(--muted); }
+.small { font-size: 0.8rem; }
+.up { color: var(--up); }
+.down { color: var(--down); }
+.controls { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
+.tabs { display: flex; gap: 4px; background: #e9ecef; padding: 4px; border-radius: 8px; }
+.tabs button { border: 0; background: transparent; padding: 6px 12px; border-radius: 6px; cursor: pointer; font: inherit; }
+.tabs button.active { background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / 0.1); font-weight: 600; }
+select, input[type='search'] { padding: 7px 10px; border: 1px solid var(--border); border-radius: 6px; font: inherit; background: #fff; }
+input[type='search'] { min-width: 220px; }
+.table-wrap { overflow-x: auto; background: #fff; border: 1px solid var(--border); border-radius: 8px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; white-space: nowrap; }
+th { font-weight: 600; background: #f6f8fa; }
+tbody tr:last-child td { border-bottom: 0; }
+.name { font-weight: 600; margin-bottom: 4px; }
+button.sort { all: unset; cursor: pointer; }
+button.sort.active { color: #0969da; }
+.gmp { display: flex; flex-direction: column; gap: 2px; }
+.gmp-value { font-weight: 600; }
+.badge { display: inline-block; font-size: 0.72rem; padding: 1px 6px; border-radius: 10px; background: #eaeef2; text-transform: capitalize; }
+.badge.sme { background: #fff1e5; color: #953800; }
+.badge.status-open { background: #dafbe1; color: var(--up); }
+.badge.status-upcoming { background: #ddf4ff; color: #0969da; }
+.badge.stale { background: #fff8c5; color: #7d4e00; align-self: flex-start; }
+.empty, .error { padding: 32px; text-align: center; background: #fff; border: 1px solid var(--border); border-radius: 8px; }
+.error { color: var(--down); }
+footer { margin-top: 24px; line-height: 1.5; }

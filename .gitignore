@@ -1,0 +1,16 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+backend/staticfiles/
+# secrets / local config
+.env
+.env.*
+!.env.example
+# Node
+node_modules/
+frontend/dist/
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
